@@ -1,0 +1,74 @@
+﻿@page "{id:int}"
+@model InventorySystem.Pages.Stock.EditStockModel
+@{
+    ViewData["Title"] = "Edit Stock";
+}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h3 class="mb-0">
+                    <i class="bi bi-pencil-square"></i> Edit Product Stock
+                </h3>
+            </div>
+            <div class="card-body">
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger">@Model.ErrorMessage</div>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                {
+                    <div class="alert alert-success">@Model.SuccessMessage</div>
+                }
+
+                <form method="post">
+                    <input type="hidden" asp-for="ProductId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Product</label>
+                        <input type="text" class="form-control"
+                               value="@Model.ProductName" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Current Stock</label>
+                        <input type="number" class="form-control"
+                               value="@Model.OldStock" readonly />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="NewStock" class="form-label">
+                            New Stock Quantity
+                        </label>
+                        <input asp-for="NewStock" type="number" class="form-control" min="0" />
+                        <span asp-validation-for="NewStock" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Notes" class="form-label">
+                            Reason (Required)
+                        </label>
+                        <textarea asp-for="Notes" class="form-control"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="/Stock/Overview" class="btn btn-secondary">
+                            Back
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            Update Stock
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,273 @@
+@page
+@model InventorySystem.Pages.SalesOrders.CreateModel
+@{
+    ViewData["Title"] = "Create Sales Order";
+}
+
+<div class="container mt-4">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="post" id="orderForm">
+        <!-- Customer Info Card -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-person"></i> Customer Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="SalesOrder.CustomerName" class="form-label"></label>
+                        <input asp-for="SalesOrder.CustomerName" class="form-control" placeholder="Enter customer name" required />
+                        <span asp-validation-for="SalesOrder.CustomerName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SalesOrder.CustomerEmail" class="form-label"></label>
+                        <input asp-for="SalesOrder.CustomerEmail" class="form-control" type="email" placeholder="Enter email" />
+                        <span asp-validation-for="SalesOrder.CustomerEmail" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SalesOrder.CustomerPhone" class="form-label"></label>
+                        <input asp-for="SalesOrder.CustomerPhone" class="form-control" placeholder="Enter phone" />
+                        <span asp-validation-for="SalesOrder.CustomerPhone" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SalesOrder.OrderDate" class="form-label"></label>
+                        <input asp-for="SalesOrder.OrderDate" class="form-control" type="date" required />
+                        <span asp-validation-for="SalesOrder.OrderDate" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="SalesOrder.Notes" class="form-label"></label>
+                        <textarea asp-for="SalesOrder.Notes" class="form-control" rows="2" placeholder="Optional notes"></textarea>
+                        <span asp-validation-for="SalesOrder.Notes" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Card -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-box-seam"></i> Order Items</h5>
+                <button type="button" class="btn btn-sm btn-light" onclick="addRow()">
+                    <i class="bi bi-plus-circle"></i> Add Product
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="min-width: 200px;">Product</th>
+                                        <th style="min-width: 120px;">Unit Price</th>
+                                        <th style="min-width: 140px;">Availability</th>   <!-- NEW -->
+                                        <th style="min-width: 100px;">Quantity</th>
+                                        <th style="min-width: 120px;">Total</th>
+                                        <th style="width: 60px;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsBody">
+                                    <tr data-row="0" class="product-row">
+                                        <td>
+                                            <select class="form-select product-select" onchange="updateRow(0)" required>
+                                                <option value="">-- Select Product --</option>
+                                                @foreach (var p in Model.Products)
+                                                {
+                                                    <option value="@p.Id"
+                                                            data-price="@p.UnitPrice"
+                                                            data-stock="@p.QuantityInStock">
+                                                        @p.Name (SKU: @p.SKU)
+                                                    </option>
+                                                }
+                                            </select>
+                                        </td>
+
+                                        <td>
+                                            <input type="number" class="form-control unit-price" readonly />
+                                        </td>
+
+                                        <!-- Availability -->
+                                        <td>
+                                            <div class="availability-info small"></div>
+                                        </td>
+
+                                        <td>
+                                            <input type="number"
+                                                   class="form-control quantity"
+                                                   min="1"
+                                                   onchange="updateRow(0)"
+                                                   required />
+                                        </td>
+
+                                        <td>
+                                            <input type="number" class="form-control row-total" readonly />
+                                        </td>
+
+                                        <td>
+                                            <button type="button" class="btn btn-sm btn-danger" onclick="removeRow(0)">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Order Total -->
+                        <div class="d-flex justify-content-end mt-3">
+                            <h5 class="me-3">Order Total:</h5>
+                            <div class="input-group" style="max-width:200px;">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control fw-bold" id="orderTotal" readonly />
+                            </div>
+                        </div>
+
+                        <!-- Stock validation errors -->
+                        <div id="stockValidationErrors" class="mt-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-flex justify-content-between mb-5">
+            <a href="/SalesOrders" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back</a>
+            <button type="submit" class="btn btn-success btn-lg"><i class="bi bi-check-circle"></i> Create Order</button>
+        </div>
+
+        <input type="hidden" name="ItemsJson" />
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        let rowCounter = 1;
+        const productData = @Html.Raw(Json.Serialize(Model.Products.ToDictionary(p => p.Id)));
+
+               function addRow() {
+            const tbody = document.getElementById('productsBody');
+            const idx = rowCounter++;
+            const tr = document.createElement('tr');
+            tr.className = 'product-row';
+            tr.setAttribute('data-row', idx);
+
+            tr.innerHTML = `
+                <td>
+                    <select class="form-select product-select" onchange="updateRow(${idx})" required>
+                        <option value="">-- Select Product --</option>
+                        ${Object.values(productData).map(p =>
+                            `<option value="${p.id}"
+                                     data-price="${p.unitPrice}"
+                                     data-stock="${p.quantityInStock}">
+                                ${p.name}(SKU: ${p.sku})
+                             </option>`).join('')}
+                    </select>
+                </td>
+
+                <td><input type="number" class="form-control unit-price" readonly /></td>
+
+                <td><div class="availability-info small"></div></td>
+
+                <td>
+                    <input type="number"
+                           class="form-control quantity"
+                           min="1"
+                           onchange="updateRow(${idx})"
+                           required />
+                </td>
+
+                <td><input type="number" class="form-control row-total" readonly /></td>
+
+                <td>
+                    <button type="button"
+                            class="btn btn-sm btn-danger"
+                            onclick="removeRow(${idx})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(tr);
+        }
+
+        function removeRow(idx) {
+            const row = document.querySelector(`tr[data-row="${idx}"]`);
+            if(row) row.remove();
+            updateTotal();
+        }
+
+                function updateRow(idx) {
+            const row = document.querySelector(`tr[data-row="${idx}"]`);
+            const select = row.querySelector('.product-select');
+            const quantityInput = row.querySelector('.quantity');
+            const availabilityDiv = row.querySelector('.availability-info');
+
+            const selectedOption = select.selectedOptions[0];
+
+            if (!selectedOption || !selectedOption.value) {
+                availabilityDiv.innerHTML = "";
+                return;
+            }
+
+            const price = parseFloat(selectedOption.dataset.price) || 0;
+            const stock = parseInt(selectedOption.dataset.stock) || 0;
+            const qty = parseInt(quantityInput.value) || 0;
+
+            row.querySelector('.unit-price').value = price.toFixed(2);
+
+            // Show stock info
+            if (stock > 0) {
+                availabilityDiv.innerHTML =
+                    `<span class="text-success fw-bold">
+                        In Stock (${stock} available)
+                     </span>`;
+                quantityInput.max = stock;
+            } else {
+                availabilityDiv.innerHTML =
+                    `<span class="text-danger fw-bold">
+                        Out of Stock
+                     </span>`;
+                quantityInput.value = "";
+                quantityInput.max = 0;
+            }
+
+            // Prevent over ordering
+            if (qty > stock) {
+                quantityInput.value = stock;
+                alert(`Only ${stock} items available in stock.`);
+            }
+
+            const finalQty = parseInt(quantityInput.value) || 0;
+            row.querySelector('.row-total').value = (price * finalQty).toFixed(2);
+
+            updateTotal();
+        }
+
+        function updateTotal() {
+            let total = 0;
+            document.querySelectorAll('.row-total').forEach(r => total += parseFloat(r.value) || 0);
+            document.getElementById('orderTotal').value = total.toFixed(2);
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e){
+            const items = [];
+            document.querySelectorAll('tr.product-row').forEach(r => {
+                const productId = r.querySelector('.product-select').value;
+                const qty = parseInt(r.querySelector('.quantity').value);
+                const price = parseFloat(r.querySelector('.unit-price').value);
+                if(productId && qty>0) items.push({ ProductId: parseInt(productId), Quantity: qty, UnitPrice: price });
+            });
+            if(items.length===0){ alert('Add at least one product!'); e.preventDefault(); return false; }
+            document.querySelector('input[name="ItemsJson"]').value = JSON.stringify(items);
+        });
+    </script>
+}

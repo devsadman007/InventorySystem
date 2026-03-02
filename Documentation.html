@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System - Complete Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            background: #34495e;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: #667eea;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #fafafa;
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+            font-size: 1.5em;
+        }
+
+        h4 {
+            color: #2c3e50;
+            margin: 15px 0 10px 0;
+        }
+
+        code {
+            background: #2c3e50;
+            color: #f8f8f2;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #2c3e50;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 3px solid #667eea;
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            border-color: #2196F3;
+            color: #0d47a1;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            border-color: #ff9800;
+            color: #e65100;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            color: #1b5e20;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .file-tree {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+
+        .file-tree ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .file-tree li {
+            margin: 5px 0;
+        }
+
+        .folder::before {
+            content: "📁 ";
+        }
+
+        .file::before {
+            content: "📄 ";
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+        }
+
+        @media print {
+            nav {
+                display: none;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📦 Inventory Management System</h1>
+        <p>Complete Technical Documentation & User Guide</p>
+        <p style="font-size: 0.9em; margin-top: 10px;">ASP.NET Core 8.0 | Razor Pages | Entity Framework Core | SQL Server</p>
+    </header>
+
+    <div class="container">
+        <nav>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#installation">Installation</a></li>
+                <li><a href="#database">Database</a></li>
+                <li><a href="#usage">Usage Guide</a></li>
+                <li><a href="#api">Services API</a></li>
+                <li><a href="#troubleshooting">Troubleshooting</a></li>
+            </ul>
+        </nav>
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+            <h2>📋 Project Overview</h2>
+            <p>A comprehensive, production-ready Inventory Management System built with ASP.NET Core 8.0 Razor Pages. This system implements industry best practices including layered architecture, dependency injection, and the service pattern.</p>
+
+            <div class="alert alert-info">
+                <strong>🎯 Purpose:</strong> Manage products, stock levels, suppliers, categories, purchase orders, and sales orders in a complete business inventory system.
+            </div>
+
+            <h3>Technology Stack</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">.NET 8.0</span>
+                <span class="tech-badge">ASP.NET Core Razor Pages</span>
+                <span class="tech-badge">Entity Framework Core 8.0</span>
+                <span class="tech-badge">SQL Server Express</span>
+                <span class="tech-badge">Bootstrap 5.3</span>
+                <span class="tech-badge">Bootstrap Icons</span>
+                <span class="tech-badge">C# 12</span>
+            </div>
+
+            <h3>Project Specifications</h3>
+            <table>
+                <tr>
+                    <th>Specification</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Framework</td>
+                    <td>ASP.NET Core 8.0</td>
+                </tr>
+                <tr>
+                    <td>UI Pattern</td>
+                    <td>Razor Pages (No MVC)</td>
+                </tr>
+                <tr>
+                    <td>Database</td>
+                    <td>SQL Server Express (localhost\SQLEXPRESS)</td>
+                </tr>
+                <tr>
+                    <td>Database Name</td>
+                    <td>inventory_system</td>
+                </tr>
+                <tr>
+                    <td>ORM</td>
+                    <td>Entity Framework Core (Code-First)</td>
+                </tr>
+                <tr>
+                    <td>Architecture</td>
+                    <td>Layered (Models → Services → Pages)</td>
+                </tr>
+                <tr>
+                    <td>Dependency Injection</td>
+                    <td>Built-in .NET DI Container</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features">
+            <h2>✨ Features</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>📊 Dashboard</h4>
+                    <ul>
+                        <li>Total products count</li>
+                        <li>Total categories count</li>
+                        <li>Total suppliers count</li>
+                        <li>Total stock quantity</li>
+                        <li>Low stock alerts</li>
+                        <li>Recent transactions</li>
+                        <li>Quick action links</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📦 Product Management</h4>
+                    <ul>
+                        <li>Create, Read, Update, Delete</li>
+                        <li>Product search</li>
+                        <li>SKU tracking</li>
+                        <li>Category association</li>
+                        <li>Supplier association</li>
+                        <li>Unit pricing</li>
+                        <li>Stock levels</li>
+                        <li>Product images (Unsplash)</li>
+                        <li>Minimum stock alerts</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🏷️ Category Management</h4>
+                    <ul>
+                        <li>Full CRUD operations</li>
+                        <li>Category descriptions</li>
+                        <li>Product count per category</li>
+                        <li>Category deletion with warnings</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🚚 Supplier Management</h4>
+                    <ul>
+                        <li>Full CRUD operations</li>
+                        <li>Contact information</li>
+                        <li>Email, Phone, Address</li>
+                        <li>Product associations</li>
+                        <li>Search functionality</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>📈 Stock Management</h4>
+                    <ul>
+                        <li>Stock overview</li>
+                        <li>Add stock</li>
+                        <li>Remove stock</li>
+                        <li>Transaction history</li>
+                        <li>Low stock filtering</li>
+                        <li>Out of stock detection</li>
+                        <li>Automatic stock updates</li>
+                        <li>Negative stock prevention</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🛒 Purchase Orders</h4>
+                    <ul>
+                        <li>Create multi-item orders</li>
+                        <li>Supplier selection</li>
+                        <li>Dynamic product rows</li>
+                        <li>Automatic total calculation</li>
+                        <li>Order statuses</li>
+                        <li>Complete orders (add stock)</li>
+                        <li>Cancel orders</li>
+                        <li>Order history</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>💳 Sales Orders</h4>
+                    <ul>
+                        <li>Create sales orders</li>
+                        <li>Customer information</li>
+                        <li>Stock validation</li>
+                        <li>Automatic stock deduction</li>
+                        <li>Prevent overselling</li>
+                        <li>Order cancellation</li>
+                        <li>Stock restoration on cancel</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4>🔒 Data Integrity</h4>
+                    <ul>
+                        <li>Transaction support</li>
+                        <li>Referential integrity</li>
+                        <li>Cascade rules</li>
+                        <li>Validation constraints</li>
+                        <li>Error handling</li>
+                        <li>Logging</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHITECTURE -->
+        <section id="architecture">
+            <h2>🏗️ System Architecture</h2>
+
+            <h3>Layered Architecture</h3>
+            <p>The system follows a clean layered architecture pattern:</p>
+
+            <div class="file-tree">
+                <ul>
+                    <li class="folder">InventorySystem/
+                        <ul>
+                            <li class="folder">Data/
+                                <ul>
+                                    <li class="file">ApplicationDbContext.cs</li>
+                                </ul>
+                            </li>
+                            <li class="folder">Models/
+                                <ul>
+                                    <li class="file">Product.cs</li>
+                                    <li class="file">Category.cs</li>
+                                    <li class="file">Supplier.cs</li>
+                                    <li class="file">StockEntry.cs</li>
+                                    <li class="file">StockTransaction.cs</li>
+                                    <li class="file">PurchaseOrder.cs</li>
+                                    <li class="file">PurchaseOrderItem.cs</li>
+                                    <li class="file">SalesOrder.cs</li>
+                                    <li class="file">SalesOrderItem.cs</li>
+                                </ul>
+                            </li>
+                            <li class="folder">Services/
+                                <ul>
+                                    <li class="folder">Interfaces/
+                                        <ul>
+                                            <li class="file">ICategoryService.cs</li>
+                                            <li class="file">ISupplierService.cs</li>
+                                            <li class="file">IProductService.cs</li>
+                                            <li class="file">IStockService.cs</li>
+                                            <li class="file">IPurchaseOrderService.cs</li>
+                                            <li class="file">ISalesOrderService.cs</li>
+                                        </ul>
+                                    </li>
+                                    <li class="folder">Implementations/
+                                        <ul>
+                                            <li class="file">CategoryService.cs</li>
+                                            <li class="file">SupplierService.cs</li>
+                                            <li class="file">ProductService.cs</li>
+                                            <li class="file">StockService.cs</li>
+                                            <li class="file">PurchaseOrderService.cs</li>
+                                            <li class="file">SalesOrderService.cs</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="folder">Pages/
+                                <ul>
+                                    <li class="file">Index.cshtml (Dashboard)</li>
+                                    <li class="folder">Products/ (5 pages)</li>
+                                    <li class="folder">Categories/ (4 pages)</li>
+                                    <li class="folder">Suppliers/ (4 pages)</li>
+                                    <li class="folder">Stock/ (4 pages)</li>
+                                    <li class="folder">PurchaseOrders/ (3 pages)</li>
+                                    <li class="folder">SalesOrders/ (3 pages)</li>
+                                    <li class="folder">Shared/
+                                        <ul>
+                                            <li class="file">_Layout.cshtml</li>
+                                            <li class="file">_ValidationScriptsPartial.cshtml</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="file">Program.cs</li>
+                            <li class="file">appsettings.json</li>
+                            <li class="file">InventorySystem.csproj</li>
+                            <li class="file">InventorySystem.sln</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <h3>Database Schema</h3>
+            <table>
+                <tr>
+                    <th>Table</th>
+                    <th>Description</th>
+                    <th>Key Fields</th>
+                </tr>
+                <tr>
+                    <td>Categories</td>
+                    <td>Product categories</td>
+                    <td>Id, Name, Description</td>
+                </tr>
+                <tr>
+                    <td>Suppliers</td>
+                    <td>Supplier information</td>
+                    <td>Id, Name, Email, Phone, Address</td>
+                </tr>
+                <tr>
+                    <td>Products</td>
+                    <td>Product inventory</td>
+                    <td>Id, Name, SKU, UnitPrice, QuantityInStock, CategoryId, SupplierId</td>
+                </tr>
+                <tr>
+                    <td>StockTransactions</td>
+                    <td>Stock movement history</td>
+                    <td>Id, ProductId, TransactionType, Quantity, BalanceAfter</td>
+                </tr>
+                <tr>
+                    <td>PurchaseOrders</td>
+                    <td>Purchase order headers</td>
+                    <td>Id, OrderNumber, SupplierId, TotalAmount, Status</td>
+                </tr>
+                <tr>
+                    <td>PurchaseOrderItems</td>
+                    <td>Purchase order line items</td>
+                    <td>Id, PurchaseOrderId, ProductId, Quantity, UnitPrice</td>
+                </tr>
+                <tr>
+                    <td>SalesOrders</td>
+                    <td>Sales order headers</td>
+                    <td>Id, OrderNumber, CustomerName, TotalAmount, Status</td>
+                </tr>
+                <tr>
+                    <td>SalesOrderItems</td>
+                    <td>Sales order line items</td>
+                    <td>Id, SalesOrderId, ProductId, Quantity, UnitPrice</td>
+                </tr>
+            </table>
+
+            <h3>Database Relationships</h3>
+            <ul>
+                <li><strong>Category → Products:</strong> One-to-Many (Restrict on delete)</li>
+                <li><strong>Supplier → Products:</strong> One-to-Many (Restrict on delete)</li>
+                <li><strong>Supplier → PurchaseOrders:</strong> One-to-Many (Restrict on delete)</li>
+                <li><strong>Product → StockTransactions:</strong> One-to-Many (Cascade on delete)</li>
+                <li><strong>PurchaseOrder → PurchaseOrderItems:</strong> One-to-Many (Cascade on delete)</li>
+                <li><strong>SalesOrder → SalesOrderItems:</strong> One-to-Many (Cascade on delete)</li>
+            </ul>
+        </section>
+
+        <!-- INSTALLATION -->
+        <section id="installation">
+            <h2>⚙️ Installation & Setup</h2>
+
+            <h3>Prerequisites</h3>
+            <ul>
+                <li>.NET 8.0 SDK</li>
+                <li>SQL Server Express (installed and running)</li>
+                <li>Visual Studio 2022 / VS Code / Rider (optional)</li>
+            </ul>
+
+            <h3>Step 1: Verify SQL Server</h3>
+            <p>Ensure SQL Server Express is running:</p>
+            <pre><code>Server: localhost\SQLEXPRESS
+Database: inventory_system
+Authentication: Windows Authentication (Trusted Connection)</code></pre>
+
+            <h3>Step 2: Open Solution</h3>
+            <p>Open the solution file in Visual Studio:</p>
+            <pre><code>D:\08. Projects\Inventory Management System\InventorySystem.sln</code></pre>
+
+            <h3>Step 3: Restore NuGet Packages</h3>
+            <pre><code>cd "D:\08. Projects\Inventory Management System"
+dotnet restore</code></pre>
+
+            <h3>Step 4: Update Database</h3>
+            <p>Apply EF Core migrations to create the database:</p>
+            <pre><code>dotnet ef database update</code></pre>
+
+            <div class="alert alert-success">
+                <strong>✅ What This Does:</strong>
+                <ul>
+                    <li>Creates the <code>inventory_system</code> database</li>
+                    <li>Creates all tables with relationships</li>
+                    <li>Seeds 4 categories</li>
+                    <li>Seeds 3 suppliers</li>
+                    <li>Seeds 10 sample products (stock = 0)</li>
+                </ul>
+            </div>
+
+            <h3>Step 5: Build the Project</h3>
+            <pre><code>dotnet build</code></pre>
+
+            <h3>Step 6: Run the Application</h3>
+            <pre><code>dotnet run</code></pre>
+
+            <p>Or for development with auto-reload:</p>
+            <pre><code>dotnet watch run</code></pre>
+
+            <h3>Step 7: Access the Application</h3>
+            <p>Open your browser and navigate to:</p>
+            <pre><code>https://localhost:5001
+or
+http://localhost:5000</code></pre>
+        </section>
+
+        <!-- DATABASE -->
+        <section id="database">
+            <h2>🗄️ Database Configuration</h2>
+
+            <h3>Connection String</h3>
+            <p>The connection string is configured in <code>appsettings.json</code>:</p>
+            <pre><code>{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost\\SQLEXPRESS;Database=inventory_system;Trusted_Connection=True;TrustServerCertificate=True;"
+  }
+}</code></pre>
+
+            <h3>Seeded Data</h3>
+
+            <h4>Categories</h4>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Electronics</td>
+                    <td>Electronic devices and accessories</td>
+                </tr>
+                <tr>
+                    <td>Clothing</td>
+                    <td>Apparel and fashion items</td>
+                </tr>
+                <tr>
+                    <td>Office Supplies</td>
+                    <td>Office equipment and stationery</td>
+                </tr>
+                <tr>
+                    <td>Home Appliances</td>
+                    <td>Household appliances and equipment</td>
+                </tr>
+            </table>
+
+            <h4>Suppliers</h4>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+                <tr>
+                    <td>Tech Solutions Inc.</td>
+                    <td>contact@techsolutions.com</td>
+                    <td>+1-555-0101</td>
+                </tr>
+                <tr>
+                    <td>Global Traders Ltd.</td>
+                    <td>info@globaltraders.com</td>
+                    <td>+1-555-0102</td>
+                </tr>
+                <tr>
+                    <td>Quality Suppliers Co.</td>
+                    <td>sales@qualitysuppliers.com</td>
+                    <td>+1-555-0103</td>
+                </tr>
+            </table>
+
+            <h4>Sample Products</h4>
+            <ol>
+                <li>Wireless Mouse (ELEC-001) - $29.99</li>
+                <li>Mechanical Keyboard (ELEC-002) - $89.99</li>
+                <li>USB-C Hub (ELEC-003) - $49.99</li>
+                <li>Cotton T-Shirt (CLTH-001) - $19.99</li>
+                <li>Denim Jeans (CLTH-002) - $59.99</li>
+                <li>Office Desk Lamp (OFF-001) - $39.99</li>
+                <li>Notebook Set (OFF-002) - $12.99</li>
+                <li>Ballpoint Pens (OFF-003) - $15.99</li>
+                <li>Coffee Maker (HOME-001) - $79.99</li>
+                <li>Vacuum Cleaner (HOME-002) - $199.99</li>
+            </ol>
+
+            <div class="alert alert-info">
+                <strong>Note:</strong> All products start with zero stock. Use Stock Management to add inventory.
+            </div>
+
+            <h3>Database Commands</h3>
+
+            <h4>View Database in SSMS</h4>
+            <pre><code>Server: localhost\SQLEXPRESS
+Database: inventory_system
+Authentication: Windows Authentication</code></pre>
+
+            <h4>Drop Database</h4>
+            <pre><code>dotnet ef database drop</code></pre>
+
+            <h4>Recreate Database</h4>
+            <pre><code>dotnet ef database update</code></pre>
+
+            <h4>Add New Migration</h4>
+            <pre><code>dotnet ef migrations add MigrationName</code></pre>
+
+            <h4>Remove Last Migration</h4>
+            <pre><code>dotnet ef migrations remove</code></pre>
+        </section>
+
+        <!-- USAGE -->
+        <section id="usage">
+            <h2>📖 Usage Guide</h2>
+
+            <h3>Getting Started</h3>
+
+            <h4>1. Add Initial Stock</h4>
+            <ol>
+                <li>Navigate to <strong>Stock → Add Stock</strong></li>
+                <li>Select a product from the dropdown</li>
+                <li>Enter quantity (e.g., 100)</li>
+                <li>Add notes (optional): "Initial inventory"</li>
+                <li>Click "Add Stock"</li>
+            </ol>
+
+            <h4>2. Create a Purchase Order</h4>
+            <ol>
+                <li>Go to <strong>Purchase Orders → Create Order</strong></li>
+                <li>Select a supplier</li>
+                <li>Click "Add Product" to add line items</li>
+                <li>Select product, enter quantity and price</li>
+                <li>System calculates total automatically</li>
+                <li>Add notes (optional)</li>
+                <li>Click "Create Purchase Order"</li>
+                <li>Order is created with status: <strong>Pending</strong></li>
+            </ol>
+
+            <h4>3. Complete a Purchase Order</h4>
+            <ol>
+                <li>Go to <strong>Purchase Orders → Index</strong></li>
+                <li>Click "Details" on a pending order</li>
+                <li>Click "Complete Order"</li>
+                <li>Stock is automatically added to inventory</li>
+                <li>Stock transactions are recorded</li>
+            </ol>
+
+            <h4>4. Create a Sales Order</h4>
+            <ol>
+                <li>Go to <strong>Sales Orders → Create Order</strong></li>
+                <li>Enter customer information</li>
+                <li>Add products (system validates stock)</li>
+                <li>If insufficient stock, order is blocked</li>
+                <li>Click "Create Sales Order"</li>
+                <li>Stock is automatically deducted</li>
+            </ol>
+
+            <h3>Common Operations</h3>
+
+            <h4>Search Products</h4>
+            <p>On the Products page, use the search box to find products by name, SKU, or description.</p>
+
+            <h4>Filter Stock</h4>
+            <p>On Stock → Overview, use filters to view:</p>
+            <ul>
+                <li>All Products</li>
+                <li>Low Stock (below minimum level)</li>
+                <li>Out of Stock (zero quantity)</li>
+            </ul>
+
+            <h4>View Transaction History</h4>
+            <p>Go to <strong>Stock → Transactions</strong> to see all stock movements:</p>
+            <ul>
+                <li>Purchase (green)</li>
+                <li>Sale (red)</li>
+                <li>Adjustment (yellow)</li>
+                <li>Return (blue)</li>
+            </ul>
+
+            <h4>Monitor Low Stock</h4>
+            <p>The Dashboard displays low stock alerts automatically. Products below minimum stock level are highlighted in red.</p>
+
+            <h3>Navigation</h3>
+            <table>
+                <tr>
+                    <th>Menu Item</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>Dashboard</td>
+                    <td>Overview, statistics, alerts</td>
+                </tr>
+                <tr>
+                    <td>Products → All Products</td>
+                    <td>List all products with search</td>
+                </tr>
+                <tr>
+                    <td>Products → Add Product</td>
+                    <td>Create new product</td>
+                </tr>
+                <tr>
+                    <td>Categories</td>
+                    <td>Manage product categories</td>
+                </tr>
+                <tr>
+                    <td>Suppliers</td>
+                    <td>Manage supplier information</td>
+                </tr>
+                <tr>
+                    <td>Stock → Overview</td>
+                    <td>View all product stock levels</td>
+                </tr>
+                <tr>
+                    <td>Stock → Add Stock</td>
+                    <td>Increase product quantities</td>
+                </tr>
+                <tr>
+                    <td>Stock → Remove Stock</td>
+                    <td>Decrease quantities (damaged, etc.)</td>
+                </tr>
+                <tr>
+                    <td>Stock → Transactions</td>
+                    <td>Complete audit trail</td>
+                </tr>
+                <tr>
+                    <td>Purchase Orders</td>
+                    <td>Manage purchase orders</td>
+                </tr>
+                <tr>
+                    <td>Sales Orders</td>
+                    <td>Manage sales orders</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- API -->
+        <section id="api">
+            <h2>🔌 Services API Reference</h2>
+
+            <h3>IProductService</h3>
+            <pre><code>Task&lt;IEnumerable&lt;Product&gt;&gt; GetAllProductsAsync()
+Task&lt;IEnumerable&lt;Product&gt;&gt; SearchProductsAsync(string searchTerm)
+Task&lt;IEnumerable&lt;Product&gt;&gt; GetProductsByCategoryAsync(int categoryId)
+Task&lt;IEnumerable&lt;Product&gt;&gt; GetProductsBySupplierAsync(int supplierId)
+Task&lt;IEnumerable&lt;Product&gt;&gt; GetLowStockProductsAsync()
+Task&lt;Product?&gt; GetProductByIdAsync(int id)
+Task&lt;Product&gt; CreateProductAsync(Product product)
+Task&lt;bool&gt; UpdateProductAsync(Product product)
+Task&lt;bool&gt; DeleteProductAsync(int id)
+Task&lt;int&gt; GetTotalProductCountAsync()
+Task&lt;int&gt; GetTotalStockQuantityAsync()</code></pre>
+
+            <h3>ICategoryService</h3>
+            <pre><code>Task&lt;IEnumerable&lt;Category&gt;&gt; GetAllCategoriesAsync()
+Task&lt;Category?&gt; GetCategoryByIdAsync(int id)
+Task&lt;Category&gt; CreateCategoryAsync(Category category)
+Task&lt;bool&gt; UpdateCategoryAsync(Category category)
+Task&lt;bool&gt; DeleteCategoryAsync(int id)</code></pre>
+
+            <h3>ISupplierService</h3>
+            <pre><code>Task&lt;IEnumerable&lt;Supplier&gt;&gt; GetAllSuppliersAsync()
+Task&lt;Supplier?&gt; GetSupplierByIdAsync(int id)
+Task&lt;Supplier&gt; CreateSupplierAsync(Supplier supplier)
+Task&lt;bool&gt; UpdateSupplierAsync(Supplier supplier)
+Task&lt;bool&gt; DeleteSupplierAsync(int id)</code></pre>
+
+            <h3>IStockService</h3>
+            <pre><code>Task&lt;bool&gt; AddStockAsync(int productId, int quantity, string notes)
+Task&lt;bool&gt; RemoveStockAsync(int productId, int quantity, string notes)
+Task&lt;IEnumerable&lt;StockTransaction&gt;&gt; GetAllTransactionsAsync()
+Task&lt;IEnumerable&lt;StockTransaction&gt;&gt; GetTransactionsByProductAsync(int productId)
+Task&lt;bool&gt; HasSufficientStockAsync(int productId, int requiredQuantity)</code></pre>
+
+            <h3>IPurchaseOrderService</h3>
+            <pre><code>Task&lt;IEnumerable&lt;PurchaseOrder&gt;&gt; GetAllPurchaseOrdersAsync()
+Task&lt;PurchaseOrder?&gt; GetPurchaseOrderByIdAsync(int id)
+Task&lt;PurchaseOrder&gt; CreatePurchaseOrderAsync(PurchaseOrder order, List&lt;PurchaseOrderItem&gt; items)
+Task&lt;bool&gt; CompletePurchaseOrderAsync(int id)
+Task&lt;bool&gt; CancelPurchaseOrderAsync(int id)</code></pre>
+
+            <h3>ISalesOrderService</h3>
+            <pre><code>Task&lt;IEnumerable&lt;SalesOrder&gt;&gt; GetAllSalesOrdersAsync()
+Task&lt;SalesOrder?&gt; GetSalesOrderByIdAsync(int id)
+Task&lt;(bool Success, string Message, SalesOrder? Order)&gt; CreateSalesOrderAsync(SalesOrder order, List&lt;SalesOrderItem&gt; items)
+Task&lt;bool&gt; CancelSalesOrderAsync(int id)</code></pre>
+        </section>
+
+        <!-- TROUBLESHOOTING -->
+        <section id="troubleshooting">
+            <h2>🔧 Troubleshooting</h2>
+
+            <h3>Cannot Connect to SQL Server</h3>
+            <div class="alert alert-warning">
+                <strong>Problem:</strong> Cannot connect to database
+            </div>
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Verify SQL Server Express is installed and running</li>
+                <li>Check Windows Services for "SQL Server (SQLEXPRESS)"</li>
+                <li>Try alternative server names: <code>localhost</code>, <code>.</code>, <code>(local)</code></li>
+                <li>Ensure SQL Server Browser service is running</li>
+                <li>Enable TCP/IP in SQL Server Configuration Manager</li>
+            </ul>
+
+            <h3>Migration Errors</h3>
+            <div class="alert alert-warning">
+                <strong>Problem:</strong> EF Core migration fails
+            </div>
+            <p><strong>Solutions:</strong></p>
+            <pre><code># Clean and rebuild
+dotnet clean
+dotnet build
+
+# Drop and recreate database
+dotnet ef database drop --force
+dotnet ef database update</code></pre>
+
+            <h3>Port Already in Use</h3>
+            <div class="alert alert-warning">
+                <strong>Problem:</strong> Port 5000 or 5001 already in use
+            </div>
+            <p><strong>Solution:</strong> Edit <code>Properties/launchSettings.json</code> and change the port numbers.</p>
+
+            <h3>Validation Scripts Not Loading</h3>
+            <div class="alert alert-warning">
+                <strong>Problem:</strong> Form validation doesn't work
+            </div>
+            <p><strong>Solution:</strong> The <code>_ValidationScriptsPartial.cshtml</code> file is already included. Clear browser cache.</p>
+
+            <h3>Low Stock Alerts Not Showing</h3>
+            <div class="alert alert-warning">
+                <strong>Problem:</strong> No low stock alerts on dashboard
+            </div>
+            <p><strong>Solution:</strong> Products need stock first. Add stock, then reduce below minimum level to trigger alerts.</p>
+
+            <h3>Purchase Order Won't Complete</h3>
+            <div class="alert alert-warning">
+                <strong>Problem:</strong> Cannot complete purchase order
+            </div>
+            <p><strong>Solution:</strong> Only orders with status "Pending" can be completed. Check order status.</p>
+
+            <h3>Sales Order Blocked</h3>
+            <div class="alert alert-warning">
+                <strong>Problem:</strong> Cannot create sales order
+            </div>
+            <p><strong>Solution:</strong> Insufficient stock. Check product stock levels and add more stock if needed.</p>
+        </section>
+
+        <!-- BEST PRACTICES -->
+        <section id="best-practices">
+            <h2>💡 Best Practices</h2>
+
+            <h3>Security Considerations</h3>
+            <div class="alert alert-info">
+                <strong>Current Implementation:</strong> Development mode without authentication
+            </div>
+            <p><strong>For Production:</strong></p>
+            <ul>
+                <li>Implement ASP.NET Core Identity</li>
+                <li>Add role-based authorization</li>
+                <li>Enable HTTPS only</li>
+                <li>Implement CSRF protection</li>
+                <li>Add data encryption for sensitive fields</li>
+                <li>Implement API rate limiting</li>
+            </ul>
+
+            <h3>Performance Optimization</h3>
+            <ul>
+                <li>Use async/await throughout (already implemented)</li>
+                <li>Implement caching for frequently accessed data</li>
+                <li>Add pagination for large datasets</li>
+                <li>Optimize database queries with indexes</li>
+                <li>Enable response compression</li>
+            </ul>
+
+            <h3>Maintenance</h3>
+            <ul>
+                <li>Regular database backups</li>
+                <li>Monitor application logs</li>
+                <li>Review stock transaction history</li>
+                <li>Archive old orders</li>
+                <li>Update dependencies regularly</li>
+            </ul>
+        </section>
+
+        <!-- PROJECT STRUCTURE -->
+        <section id="structure">
+            <h2>📁 Complete File Structure</h2>
+
+            <div class="file-tree">
+                <ul>
+                    <li class="folder">Inventory Management System/
+                        <ul>
+                            <li class="folder">Data/
+                                <ul>
+                                    <li class="file">ApplicationDbContext.cs (440 lines)</li>
+                                </ul>
+                            </li>
+                            <li class="folder">Models/
+                                <ul>
+                                    <li class="file">Category.cs</li>
+                                    <li class="file">Supplier.cs</li>
+                                    <li class="file">Product.cs</li>
+                                    <li class="file">StockEntry.cs</li>
+                                    <li class="file">StockTransaction.cs</li>
+                                    <li class="file">PurchaseOrder.cs</li>
+                                    <li class="file">PurchaseOrderItem.cs</li>
+                                    <li class="file">SalesOrder.cs</li>
+                                    <li class="file">SalesOrderItem.cs</li>
+                                </ul>
+                            </li>
+                            <li class="folder">Services/
+                                <ul>
+                                    <li class="folder">Interfaces/ (6 files)</li>
+                                    <li class="folder">Implementations/ (6 files with full error handling)</li>
+                                </ul>
+                            </li>
+                            <li class="folder">Pages/
+                                <ul>
+                                    <li class="file">Index.cshtml + .cs (Dashboard)</li>
+                                    <li class="file">Error.cshtml + .cs</li>
+                                    <li class="file">_ViewImports.cshtml</li>
+                                    <li class="file">_ViewStart.cshtml</li>
+                                    <li class="folder">Products/ (10 files - 5 pages)</li>
+                                    <li class="folder">Categories/ (8 files - 4 pages)</li>
+                                    <li class="folder">Suppliers/ (8 files - 4 pages)</li>
+                                    <li class="folder">Stock/ (8 files - 4 pages)</li>
+                                    <li class="folder">PurchaseOrders/ (6 files - 3 pages)</li>
+                                    <li class="folder">SalesOrders/ (6 files - 3 pages)</li>
+                                    <li class="folder">Shared/
+                                        <ul>
+                                            <li class="file">_Layout.cshtml</li>
+                                            <li class="file">_ValidationScriptsPartial.cshtml</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="folder">Migrations/
+                                <ul>
+                                    <li class="file">20251210182840_InitialCreate.cs</li>
+                                    <li class="file">ApplicationDbContextModelSnapshot.cs</li>
+                                </ul>
+                            </li>
+                            <li class="file">Program.cs</li>
+                            <li class="file">appsettings.json</li>
+                            <li class="file">InventorySystem.csproj</li>
+                            <li class="file">InventorySystem.sln</li>
+                            <li class="file">README.md</li>
+                            <li class="file">Documentation.html (this file)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="alert alert-success">
+                <strong>Total Project Stats:</strong>
+                <ul>
+                    <li>9 Models</li>
+                    <li>6 Service Interfaces</li>
+                    <li>6 Service Implementations</li>
+                    <li>40+ Razor Pages</li>
+                    <li>1 DbContext</li>
+                    <li>8 Database Tables</li>
+                    <li>100% Async/Await</li>
+                    <li>Complete Error Handling</li>
+                    <li>Full Logging Support</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>📞 Support & Resources</h2>
+
+            <h3>Documentation</h3>
+            <ul>
+                <li><a href="https://learn.microsoft.com/aspnet/core" target="_blank">ASP.NET Core Documentation</a></li>
+                <li><a href="https://learn.microsoft.com/ef/core" target="_blank">Entity Framework Core Documentation</a></li>
+                <li><a href="https://getbootstrap.com/docs/5.3" target="_blank">Bootstrap 5 Documentation</a></li>
+            </ul>
+
+            <h3>Quick Reference</h3>
+            <table>
+                <tr>
+                    <th>Item</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Application URL</td>
+                    <td>https://localhost:5001</td>
+                </tr>
+                <tr>
+                    <td>Database Server</td>
+                    <td>localhost\SQLEXPRESS</td>
+                </tr>
+                <tr>
+                    <td>Database Name</td>
+                    <td>inventory_system</td>
+                </tr>
+                <tr>
+                    <td>Solution File</td>
+                    <td>InventorySystem.sln</td>
+                </tr>
+                <tr>
+                    <td>Project Type</td>
+                    <td>ASP.NET Core Razor Pages</td>
+                </tr>
+                <tr>
+                    <td>Framework</td>
+                    <td>.NET 8.0</td>
+                </tr>
+            </table>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>Inventory Management System</strong> - Built with ASP.NET Core 8.0</p>
+        <p>Complete, Production-Ready Enterprise Solution</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">Version 1.0.0 | 2025</p>
+    </footer>
+</body>
+</html>
